@@ -1,0 +1,279 @@
+\section{Le groupe de Poincaré}
+
+\subsection{Le groupe de Lorentz et ses propriétés topologiques }
+
+On appelle métrique de Minkowski l'application $\lra{\cdot, \cdot} : \R^{4}\times \R^{4} \longrightarrow \R^{4}\;;\; (y, x) \longmapsto y^{0}x^{0} - y^{1}x^{1} - y^{2}x^{2}- y^{3}x^{3}$. Il s'agit d'une forme bilinéaire symétrique non dégénérée, dont on note
+\[
+    g := \begin{pmatrix}
+        1 & 0\\
+        0 & -I_{3}
+    \end{pmatrix}
+\]
+la matrice associée, de sorte que
+\[
+    \forall x,y \in \R^{4}, \quad \lra{x,y} = y^{\top }gx.
+\]
+
+\begin{defn}[Groupe de Lorentz]
+    L'ensemble $\Lor$ des endomorphismes de $\R^{4}$ préservant la métrique de Minkowski muni de la composition forme un groupe appelé groupe de Lorentz.
+\end{defn}
+
+La seule chose à voir est que les éléments de $\Lor$ sont inversibles. Or un endomorphisme $\Lambda$ de $\R^{4}$ est dans $\Lor$ si et seulement si
+\begin{equation}
+    \label{eq:appartenance a L}
+    \Lambda^{\top}g\Lambda = g,
+\end{equation}
+ce qui implique $\det\Lambda = \pm 1$ puis $\Lambda \in \GL(\R^{4})$. $\Lor$ est donc un sous-groupe de $\GL(\R^{4})$.
+
+\begin{rem}
+    Le groupe de Lorentz comporte des éléments particuliers :
+    \begin{enumerate}
+        \item Les rotations :$$
+        \left(\begin{array}{cc}
+            1 & 0 \\
+            0 & \mathbf{R}
+        \end{array}\right) \ \text{avec} \ \mathbf{R}\in SO(3)$$ 
+        Les rotations sont caractérisées par une direction invariante dans $\R^3$ ainsi qu'un angle $\theta \in \R/2\pi\Z$. Ainsi, l'ensemble des rotations n'est pas simplement connexe (\cite[Chapitre~4]{Cours}). 
+
+        \item Les boosts, qui sont caractérisés par une direction et une rapidité $\omega = arcth\left( v\right)$ , c'est à dire par $\R^3$ : 
+        $$
+        \left(\begin{array}{cc}
+            \gamma(v) &  \gamma(v)\mathbf{v}^T\\
+             \gamma(v)\mathbf{v} &  \mathbf{I}_3 +\frac{\gamma(v)}{v^2} \mathbf{v}\mathbf{v}^T
+        \end{array}\right)  \ \text{avec} \  \gamma(v):= \frac{1}{\sqrt{1-v^2}} $$ 
+
+        \item les symétries discrètes : 
+        \begin{itemize}
+            \item la symétrie de parité, qui retourne le sens de l'espace : $$
+            P :=\left(\begin{array}{cc}
+            1 & 0 \\
+            0 & -\mathbf{I}_3
+        \end{array}\right) $$
+
+        
+            \item la symétrie de retournement temporelle, qui retourne le sens du temps : $$
+            T := \left(\begin{array}{cc}
+            -1 & 0 \\
+            0 & \mathbf{I}_3
+        \end{array}\right) $$
+        \end{itemize}
+    \end{enumerate}
+\end{rem}
+
+
+
+
+Donnons une liste des propriétés de $\Lor$ qui nous seront utiles.
+\begin{enumerate}
+    \item C'est un groupe de Lie comme le montre \eqref{eq:appartenance a L}, polynomiale en les coefficients de $\Lambda$.
+    \item Il n'est pas connexe vu qu'il contient des éléments de déterminant $1$ et $-1$. La composante connexe de l'identité est
+    \begin{equation}
+        \label{eq:cc de id}
+        \Lor_{0} := \{\Lambda \in \Lor \mid \Lambda_{0,0} \geq 1, \det\Lambda = 1\}.
+    \end{equation}
+    En effet $\Lor_{0}$ s'exprime également comme l'ensemble des produits d'un boost par une rotation (et cette décomposition est unique), ce qui montre la connexité (par arcs $\mathcal{C}^{\infty})$. On obtient facilement grâce à \eqref{eq:appartenance a L} que $\Lor_{0}$ est maximal. La théorie des groupes de Lie \cite{Bourbaki2006} montre qu'il s'agit d'un sous-groupe de Lie de $\Lor$. Les trois autres composantes connexes de $\Lor$ sont $P\Lor_{0}$, $T\Lor_{0}$ et $PT\Lor_{0} = -\Lor_{0}$. On introduit aussi la notation $\Lor^{\uparrow} := \Lor_0 \cup P\Lor_0$ qui s'avèrera utile dans la suite. 
+    \item $\Lor_0$ n'est pas compact vu qu'il contient l'ensemble des boosts, homéomorphe à $\R^{3}$.
+    \item $\Lor_0$ n'est pas non plus simplement connexe. En effet, l'ensemble des boosts est homotope à un point (que l'on peut prendre égal à l'identité) puisqu'il est homéomorphe à $\R^3$. On voit alors que $\Lor_0$ est homotope à l'ensemble des rotations en agissant seulement sur le boost dans le produit. Or l'ensemble des rotations est non simplement connexe.
+\end{enumerate}
+
+\begin{rem}\label{DécompositionElementGroupeLorentz}
+    Le décomposition des éléments de $\Lor_0$ comme produit d'un boost et d'une rotation se justifie physiquement par le fait que deux référentiels inertiels sont en mouvement uniforme par rapport l'un à l'autre. On change de repère via une rotation qui correspond à l'angle entre les axes, et un mouvent uniforme qui est décrit par un boost.
+\end{rem}
+\begin{rem}
+    La multiplicité des composantes connexes conduit à la représentation du champ de Dirac sous forme de spineurs. En effet, les composantes du spineur sont liées par les mêmes transformations que celles qui permettent de passer entre les composantes connexes du groupe de Lorentz. Les solutions d'énergie négative sont liées aux solutions d'énergie positive par la symétrie de retournement de temps, et les composantes de spins opposés et de même énergie sont liées par la symétrie de  parité.
+\end{rem}
+
+\subsection{Le groupe de Poincaré}
+
+Le groupe de Poincaré correspond aux transformation composées d'une transformation de Lorentz et d'une translation. Il est isomorphe au produit semi direct $\mathcal{P} = \R^4\rtimes\mathcal{L}$, pour l'action de $\Lor$ sur $\R^{4}$ par évaluation. Concrètement, $\mathcal{P}$ s'identifie à l'ensemble $\R^4 \times \Lor $ muni du produit $\left( a_1 , \Lambda_1\right)\cdot \left( a_2 , \Lambda_2\right) = \left( a_1 +\Lambda_1 a_2 , \Lambda_1\Lambda_2\right)$.
+
+Comme le groupe de Lorentz, le groupe de Poincaré a 4 composantes données par $\mathcal{P}_0 := \R^4\rtimes\mathcal{L}_0$ , $\R^4\rtimes P \mathcal{L}_0$, $\R^4\rtimes T \mathcal{L}_0$, $\R^4\rtimes PT\mathcal{L}_0$. On note également $\Poi^{\uparrow} := \R^4\rtimes \Lor^{\uparrow}$ On appelle $\mathcal{P}_0$ le groupe propre de Poincaré. Mathématiquement, il correspond à la composante connexe de l'identité dans $\mathcal{P}$. Physiquement, il correspond aux transformations associées aux changements de référentiels inertiels. Il sera le principal centre d'intérêt des raisonnements futurs.
+
+Du fait de l'appartenance des translations, le groupe propre de Poincaré n'est pas borné, donc non compact. D'autre part, comme $\Lor_0$, $\Poi_0$ est non simplement connexe.
+
+L'action de $\Lor$ sur $\R^{4}$ par évaluation est analytique, ce qui fait du groupe de Poincaré un groupe de Lie \cite{Bourbaki2006}. Il est de dimension 10 : 4 pour les translations, 3 pour les rotations, 3 pour les boosts. 
+
+Comme mentionné en \autoref{sec:intro}, on cherche une représentation projective unitaire du groupe de Poincaré. On peut l'obtenir grâce à \cite[Proposition 3.4.1]{Cours} à partir d'une représentation unitaire de son revêtement universel. Comme nous l'avons montré, le groupe de Poincaré n'est pas simplement connexe. Il n'est donc pas égal à son revêtement universel, que nous allons calculer.  
+
+\subsection{Revêtement du groupe de Poincaré}
+
+\subsubsection{Revêtement du groupe propre de Lorentz par $SL(2)$ }\label{CoverLorentzPropre}
+
+On va commencer par construire un homomorphisme entre le groupe spécial linéaire de $\C^2$ et le groupe propre de Lorentz $\Lor_0$, afin d'obtenir un revêtement de $\Lor_0$. Les dimensions des espaces tangents coïncident bien : le groupe de Lorentz est de dimension 6 et le $SL(2,\C)$ est une variété de dimension 3 complexe, c'est à dire de dimension 6 réelle. 
+
+Pour ce faire, on commence par considérer l'espace des matrices $2\times 2$ hermitiennes que l'on note $H(2)$. Les matrices de Pauli $\sigma_{\mu} $ où $\mu =0, 1, 2 ,3 $ telles que définies dans \cite[Sect 1.1]{thaller_dirac_1992} forment une base orthonormée pour le produit scalaire canonique dans $H(2)$ : $(M,N)\longmapsto Tr\left( M N  \right)$. Ainsi, on construit un isomorphisme de $R^4$ dans $H(2)$ en utilisant les coordonnées dans la base des matrices de Pauli :
+\begin{equation}\label{defIsoHermitianMinkowski}
+    \sigma : \left\{ \begin{array}{c}
+         \R ^4 \longrightarrow H(2) \\
+         x \longmapsto x^{\mu}\sigma_{\mu}
+    \end{array}\right.
+\end{equation}
+Il est aisé de vérifier que les coordonnées d'une matrice Hermitienne dans la base des matrices de Pauli sont réelles en utilisant le théorème spectral et la cyclicité de la trace :
+$$  \forall \sigma \in H(2), \ \forall \mu = 0, \dots , 3  , \   Tr\left( \sigma\sigma_{\mu}  \right) = \frac{1}{2} Tr \underbrace{\left(\left\{ \sigma ; \sigma_{\mu}  \right\} \right) }_{\in H(2)}   \in \R$$
+Ainsi, $\sigma$ réalise bien un isomorphisme entre $\R ^4$ et $H(2)$. 
+Le calcul montre alors que :
+\begin{equation}\label{detIso}
+    \forall x \in \R^4 , \ det\left( \sigma (x) \right) = \lra{x,x}
+\end{equation}
+où $\lra{\cdot,\cdot} $ est la métrique de Minkowski. On va alors construire une action du groupe spécial linéaire $SL(2)$ sur $\R^4$ :
+\begin{equation}
+    \forall A \in SL(2), \ \Lambda_A : x\longmapsto \sigma^{-1}\left(  A\sigma(x)A^{\dagger} \right)
+\end{equation}
+
+En utilisant la relation \autoref{detIso}, on a alors pour tout $ A \in SL(2)$
+\begin{align*}
+    \forall x \in \R^4 , \ \lra{\Lambda_A(x),\Lambda_A(x)} &= det\left(  \sigma\left(  \sigma^{-1}\left(  A\sigma(x)A^{\dagger} \right) \right) \right) \\
+    &= det\left( A\sigma(x)A^{\dagger}\right) \\
+    &= \underbrace{det(A)}_{=1}  det\left( \sigma (x) \right)\underbrace{det(A^{\dagger})}_{=1} \\
+    &= det\left( \sigma (x) \right) \\
+    &= \lra{x,x}
+\end{align*}
+Ainsi, pour tout $ A \in SL(2)$, $\Lambda_A$ conserve le produit scalaire de Minkowski. $\Lambda_A$ est donc une transformation de Lorentz.
+Un rapide calcul avec $x = (1,0,0,0)$ donne que $\Lambda^0_0 = Tr(AA^{\dagger})>0$.  Le groupe spécial linéaire est connexe par arc donc l'image de $\Lambda : A \longmapsto \Lambda_A$ est connexe inclue dans $\Lor$, or elle contient l'identité. Ainsi,  $\Lambda : SL(2) \longrightarrow \Lor_0$. 
+On voit aisément que $\Lambda$ réalise un homomorphisme de  $SL(2)$ sur $\Lor_0$. De plus comme ça l'est stipulé dans \cite[Sect. 7.1]{Cours}, $SL(2)$ est simplement connexe. 
+On conclut que, à un isomorphisme près, le groupe de revêtement de $\Lor_0$ est $\Tilde{\Lor}_0 = SL(2)$. 
+
+Enfin le noyau de $\Lambda$, est donné par $\Lambda^{-1} (\{I_4\}) = \left\{ I_2, -I_2 \right\}  $. On peut alors écrire $\Lor_0 \cong SL(2)/\left\{ I_2, -I_2 \right\} $. Ainsi, $A$ et $-A$ donne lieux à la même transformation de Lorentz. 
+
+\begin{rem}
+    Le calcul montre que les transformations particulières sont représentées de la sorte :
+    
+    \begin{itemize}
+        \item Un boost de rapidité $\omega$ dirigé par le vecteur unitaire $ \Vec{n}$ est décrit par $\Lambda_B$ avec :$ B = e^{ \frac{\omega}{2}\Vec{n}\cdot\Vec{\sigma}  } $ \\
+        \item Une rotation d'angle $\theta$ autour de l'axe dirigé par le vecteur unitaire est décrite par $\Lambda_R$ avec : $ R = e^{ -i\frac{\theta}{2} \Vec{n}\cdot\Vec{\sigma}}$
+    \end{itemize}
+\end{rem}
+
+\subsubsection{Représentation de la symétrie de parité et matrice gamma de Dirac}
+
+%% On aurait pu construire le revêtement de façon identique en partant de l'application $\sigma' : x\in\R^4 \longmapsto x_{\mu}\sigma_{mu} = x^0\sigma_0 - \sum_i x^i\sigma_i $ à la place de $\sigma$. Cela revient à faire agir la parité sur $\R^4$. On construit alors un homomorphisme $\Lambda'$ de $SL(2) $ sur le groupe propre de Lorentz $\Lor_0$.  On cherche la relation entre $A , B\in SL(2)$ afin que leurs transformations de Lorentz associé respectivement à $\Lambda$ et $\Lambda'$ soient égales.  Les calculs menés \cite[Sect. 2.5.3]{thaller_dirac_1992} aboutissent à $B = \lrp{ A^{\dagger} }^{-1}$. Ainsi, l'action de la parité qui correspond à un changement de base de $\R^4$ s'écrit $\Lambda_A = \Lambda ' _{\lrp{ A^{\dagger} }^{-1}} = P^{-1} \Lambda_{\lrp{ A^{\dagger}}^{-1}} P$. C'est-à-dire  $\Lambda_{\lrp{ A^{\dagger}}^{-1}} = P \Lambda_A P^{-1}$. On peut alors réaliser un raisonnement par l'absurde en supposant qu'il existe $M\in SL(2)$ telles que $\Lambda_B = P = P^{-1}$. En vue du noyau de $\Lambda$, on obtient la condition $\forall A \in SL(2) , \lrp{ A^{\dagger}}^{-1} = \pm BAB^{-1} $. Ce qui donne à la trace
+
+On aurait pu construire le revêtement de façon identique en partant de l'application $\sigma' : x\in\R^4 \longmapsto x_{\mu}\sigma_{mu} = x^0\sigma_0 - \sum_i x^i\sigma_i $ à la place de $\sigma$. Cela revient à faire agir la parité sur $\R^4$. En poursuivant ce raisonnement comme ça l'est fait dans \cite[Sect. 2.5.3]{thaller_dirac_1992}, on arrive à la conclusion que on ne peut pas représenter $P$ à l'aide de matrice de $SL(2)$ à l'aide de $\Lambda$. Mais que l'effet de la parité fait est de remplacer la matrice $A$ par $\lrp{ A^{\dagger} }^{-1}$. Cela nous pousse donc à doubler la dimension de l'espace de représentation, c'est-à-dire à obtenir la représentation sur l'espace $\C^4$ de spineurs, et à poser :
+\begin{equation}\forall A\in SL(2) , \ 
+    L_A = \left( \begin{array}{cc}
+        A & 0 \\
+        0 & \lrp{ A^{\dagger} }^{-1}
+    \end{array}\right)
+\end{equation}
+
+Ainsi, l'automorphisme qui associe $A$ et $\lrp{ A^{\dagger} }^{-1}$, et qui joue donc le role de la parité, est représenté par : 
+\begin{equation}
+    L_P = \left( \begin{array}{cc}
+        O & I_2 \\
+        I_2 & 0
+    \end{array}\right)
+\end{equation}
+puisque $L_P L_A L_P^{-1} = L_{\lrp{ A^{\dagger} }^{-1}}$. 
+Ainsi, l'ensemble des matrice $L_A$ est un groupe isomorphe à $\Tilde{\Lor}_0 = SL(2)$. On peut alors construire le revêtement de $\Lor^{\uparrow}$ qui s'avère être $\Tilde{\Lor}^{\uparrow} = \left\{   L_A, L_P L_A \ /  \ A\in SL(2) \right\}$ .
+
+Pour mieux comprendre le lien entre les matrices $L_A$ et les transformations de Lorentz, on va procéder de façon similaire à ce qui a été fait en \autoref{CoverLorentzPropre}. Pour ce faire, on pose 
+\begin{equation}
+    \gamma(x) = \left( \begin{array}{cc}
+        0 & \sigma(x) \\
+        \sigma'(x) & 0
+    \end{array}\right)
+\end{equation}
+De sorte que en notant $B =\lrp{ A^{\dagger} }^{-1} $, le calcul donne 
+\begin{equation}\label{Ratio1}
+    L_A\gamma(x) L_A^{-1}= \left( \begin{array}{cc}
+        0 & A\sigma(x)A^{\dagger} \\
+        B\sigma'(x)B^{\dagger} & 0
+    \end{array}\right) = \gamma(\Lambda_A x)
+\end{equation}
+et 
+\begin{equation}\label{Ratio2}
+    L_P\gamma(x) L_P^{-1}= \left( \begin{array}{cc}
+        0 & \sigma'(x) \\
+        \sigma(x) & 0
+    \end{array}\right) = \gamma(P x)
+\end{equation}
+
+On remarque aussi que $\gamma$ est injective et ainsi l'image de la base canonique de $\R^4$ forme une base de l'image de $\gamma$. On définit ainsi les matrices gamma de Dirac :
+\begin{equation}\label{defGammaMatrices}
+    \gamma_0 = \gamma(e_0) = \left( \begin{array}{cc}
+        0 & I_2 \\
+        I_2 & 0
+    \end{array}\right), \ \gamma_k = \gamma(e_k) = \left( \begin{array}{cc}
+        0 & \sigma_k \\
+        -\sigma_k & 0
+    \end{array}\right)
+\end{equation}
+Que l'on regroupe sous la forme d'un quadri-vecteur $\gamma^{\mu}$. Le calcul montre les relations de commutation usuelles sur les matrices de Dirac. De plus, par définition on a que $\forall x \in \R^4, \ \gamma(x) = x^{\mu} e_{\mu} = \lra{\gamma , x}$. 
+
+Puis à l'aide de l'\autoref{Ratio1} et l'\autoref{Ratio2}, et de la forme de $\Tilde{\Lor}^{\uparrow} $ et ${\Lor}^{\uparrow}$, on a que pour tout $L \in \Tilde{\Lor}^{\uparrow}$, il existe $\Lambda_L\in {\Lor}^{\uparrow}$ tel que $\forall x\in \R^4 , \ L\lra{\gamma , x}L^{-1} = \lra{\gamma , \Lambda_L x}$. Et l'application $\Lambda : \left\{ \begin{array}{c}
+     \Tilde{\Lor}^{\uparrow} \longrightarrow {\Lor}^{\uparrow} \\
+      L \longmapsto \Lambda_L
+\end{array}\right.$ est un homomorphisme. Le noyau de cet homomorphisme est restreint à $\lrc{I_4, -I_4}$. Et, l'injectivité de $\gamma $ assure l'unicité d'une transformation de Lorentz correspondant à $L$.
+
+En particulier, la matrice $4\times4$ $L$ apparaît comme la matrice de changement de base associé à la transformation de Lorentz $ \Lambda_L$ dans l'espace de Dirac, c'est à dire l'espace des spineurs $\C^4$ sur lesquels agissent les matrices de Dirac. Ainsi, lors d'une transformation de Lorentz $\Lambda_a$ un spineur $u$ se transforme à un signe près en $L(\Lambda_a)u$ où $L(\Lambda_a) \in \Lambda^{-1}\lrp{\lrc{\Lambda_a}}$. 
+Sous ce jour, l'\autoref{Ratio1} relate l'invariance de Lorenz des matrices de Dirac. Par cela, on entend que les matrices de Dirac s'écrivent identiquement dans tout les référentiels inertiels. En effet, la partie gauche de l'\autoref{Ratio1} décrit la transformation des matrices de $\gamma$ dans l'espace de Dirac lors d'une transformation de Lorentz. La partie à droite du signe égal détaille quant à elle l'évolution du quadri-vecteur formé par les matrices de Dirac, et correspond donc à la transformation de celles-ci dans l'espace "réel" de Minkowski.  
+
+\begin{rem}
+    On dispose d'une formule pour déterminer les éléments de matrices de $\Lambda_L$ à partir de la matrice $L$ : $\lrp{ \Lambda_L }^{\mu}_{\nu} = Tr\lrp{ L^{-1}\gamma^{\mu}L\gamma_{\nu} }$. 
+\end{rem}
+
+\subsubsection{Inversion temporelle et revêtement du groupe de Poincaré}
+
+L'espace vectoriel $\C^4$ est suffisamment grand pour pouvoir y représenter l'inversion spatiale et l'inversion temporelle. En effet, en posant 
+\begin{equation}
+    L_T = \left(  \begin{array}{cc}
+        O & -iI_2 \\
+       iI_2  & 0
+    \end{array} \right)
+\end{equation}
+
+On vérifie alors aisément que $L_T\lra{\gamma, x}L_T^{-1} = \lra{\gamma, Tx} $. Ainsi, on obtient un revêtement du groupe de Lorentz complet à partir de $\lrc{ L , L_PL, L_TL, L_{PT}L | L\in \Tilde{\Lor_0} }$. L'homomorphisme de couverture est définit par $\Lambda :L\longmapsto\Lambda_L$ où $\Lambda_L$ est l'unique transformation de Lorentz telle que pour $L\in \Tilde{\Lor}$ on a 
+\begin{equation}\label{Ratio3}
+    \forall x \in \R^4 , \ L \lra{\gamma, x}L^{-1} =\lra{\gamma, \Lambda_Lx} 
+\end{equation}
+
+On peut alors déduire de $\Tilde{\Lor}$ un revêtement de $\mathcal{P}$ en utilisant l'action de $\Tilde{\Lor}$ sur $\R^4$ et le produit semi-direct. En effet, on définit $(a_1, L_1)\cdot(a_2,L_2) = (a_1 + \Lambda_{L_1}a_2 , L_1L_2)$. On définit ainsi $\Tilde{\mathcal{P}} := \R^4 \rtimes \Tilde{\Lor} $ qui fait office de revêtement du groupe de Poincaré. 
+
+\begin{rem}
+    Les revêtements comme $\Tilde{\mathcal{P}}$, $\Tilde{\mathcal{L}}$ ou bien encore $\Tilde{\mathcal{L}}^{\uparrow}$ ne sont pas simplement connexes mais sont l'union de composantes connexes simplement connexes. On suit ici l'utilisation de revêtement faite dans \cite{thaller_dirac_1992} plutôt que celle de revêtement universel présentée dans \cite{Cours}. 
+\end{rem}
+
+\subsection{Orbites du groupe de Poincaré}\label{se:orbites}
+
+\begin{defn} Soit $\G$ un groupe qui agit sur un ensemble M par une action que l'on note $\Lambda : g \in \G \longmapsto \Lambda_g$. 
+\begin{itemize}
+    \item Pour tout élément $q\in M $, on définit l'orbite de $q$ sous l'action de $\G$ comme l'ensemble :
+    \begin{equation}
+        \mathcal{O}_q := \lrc{ \Lambda_h(q) | h \in \G } \subset M
+    \end{equation}
+
+    \item Soit $q\in M$, on définit le groupe d'isotropie de q sous l'action de $\G$ sur $M$ comme l'ensemble 
+    \begin{equation}
+        \G_q := \lrc{g\in \G | \Lambda_g(q) = q}
+    \end{equation}
+    \item Enfin, pour une orbite donnée $\mathcal{O}_q $ et un point de cette orbite $p\in\mathcal{O}_q $,  on définit l'ensemble des éléments du groupe qui associe q à p : 
+    \begin{equation}
+        K_p :=\lrc{h\in\G | \Lambda_h(q) = p }
+    \end{equation}
+\end{itemize}
+\end{defn}
+
+En se fixant un élément $q\in\R^4$, on considère l'orbite de q sous l'action du groupe de Lorentz : $ \mathcal{O}_q := \lrc{ \Lambda_L(q) | L \in \Tilde{\Lor}^{\uparrow} } $. 
+
+Les éléments de $\Tilde{\Lor}^{\uparrow}$ sont des transformations de Lorentz, donc elles conservent le produit scalaire de Minkowski, et elles ne contiennent pas la symétrie d'inversion temporelle, donc elles conservent le signe de la composantes temporelle du quadri-vecteur. On obtient ainsi 6 orbites :
+\begin{enumerate}
+    \item Le cas de quadri-vecteur de genre temps avec la composante temporelle positive dont un représentant est $q = \lrp{\mu,0,0,0} $ où $\mu>0$ et $\mathcal{O}_q=  \lrc{ p\in\R^4 | \lra{p,p} = \mu^{2} \ et \ p^0>0 }$ ;
+    \item Le cas de quadri-vecteur de genre temps avec la composante temporelle négative dont un représentant est $q = \lrp{-\mu,0,0,0} $ où $\mu>0$ et $\mathcal{O}_q=  \lrc{ p\in\R^4 | \lra{p,p} = \mu^{2} \ et \ p^0<0 }$ ;
+    \item Le cas de quadri-vecteur de genre espace avec dont un représentant est $q = \lrp{0,\mu,0,0} $ où $\mu>0$ et $\mathcal{O}_q=  \lrc{ p\in\R^4 | \lra{p,p} = -\mu^{2} }$ ;
+    \item Le cas de quadri-vecteur de genre lumière avec la composante temporelle positive dont un représentant est $q = \lrp{1,-1,0,0} $  et $\mathcal{O}_q=  \lrc{ p\in\R^4 | \lra{p,p} =  0 \ et \ p^0>0 }$ ;
+    \item Le cas de quadri-vecteur de genre lumière avec la composante temporelle négative dont un représentant est $q = \lrp{-1,1,0,0} $ et $\mathcal{O}_q=  \lrc{ p\in\R^4 | \lra{p,p} = 0 \ et \ p^0<0 }$ ;
+    \item Le cas du quadri-vecteur nul $q = 0 $ et $\mathcal{O}_q=  \lrc{0}$.
+    
+\end{enumerate}
+Les cas 1. et 2. correspondent à la quadri-impulsion d'une particule massive au repos d'énergie respective $+mc^2$ et $-mc^2$. Les orbites 4. et 5. correspondent au quadri-vecteur d'onde d'une onde lumineuse dans le vide. Le cas 3. correspond à une particule sans énergie mais avec une impulsion. Ce qui ne correspond pas à une situation physique connue. Enfin, le cas 6. est le cas trivial en l'absence de particule c'est-à-dire le vide. Puisque l'on souhaite trouver une équation relativiste pour l'électron de Dirac qui est une particule massive, on se fixe dans les orbites 1 et 2 du groupe de Lorentz. 
+
+\begin{rem}\label{ValeurLp}
+    Puisque on se place dans les orbites où les quadri-vecteurs sont de genre temps, on peut toujours se ramener par un unique boost à un référentiel inertiel dans lequel les composantes spatiales du quadri-vecteur sont nulles. Cela se formalise par l'existence (et l'unicité au signe près) de $L_p\in \Tilde{\Lor}^{\uparrow}$ tel que $\Lambda_{L_p}q = p  $ où $q = \lrp{\pm\mu,0,0,0}$. Par l'\autoref{Ratio3}, on obtient que $L_p$ vérifie l'équation :
+    \begin{equation}
+        \lra{\gamma, p} = L_p \lra{\gamma, q}L_p^{-1} = q_0 L_p \gamma^0  L_p^{-1}
+    \end{equation}
+    La résolution de cette équation conduit à 
+    \begin{equation}\label{ExpressionLp}
+        L_p = \frac{  q_0 + \lra{\gamma, p}\gamma^0 }{ \sqrt{2q_0 \lrp{q_0  + p_0 }}   } = \frac{  q_0 + p_0 +\Vec{\alpha}\cdot\Vec{p} }{ \sqrt{2q_0 \lrp{q_0  + p_0 }}   }
+    \end{equation}
+\end{rem}

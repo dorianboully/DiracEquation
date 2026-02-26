@@ -1,0 +1,125 @@
+\section{\'Equation de Dirac}
+\subsection{Définition de la représentation d'induction}
+Soit $q = (\pm \mu, 0, 0, 0) \in \R^{4}$ avec $\mu > 0$. On note $$\Tilde{\Poi}_q := \{ (a, L) \in \Tilde{\Poi}^{\uparrow} \mid \Lambda_L(q) = q\}$$ le stabilisateur de $q$. C'est un sous-groupe fermé de $\Tilde{\Poi}^{\uparrow}$ qui contient les translations, et qui s'écrit donc $$\Tilde{\Poi}_q = \R^{4} \rtimes \Tilde{\Lor}_q,$$ où $\Tilde{\Lor}_q$ est le stabilisateur de $q$ dans $\Tilde{\Lor}^{\uparrow}$. On définit une représentation $\tau$ de $\Tilde{\Poi}_q$ sur l'espace de Hilbert $\C^{4}$ par 
+\begin{equation}\label{eq:repr induisante}
+    \tau(a,L) = e^{i\lra{q,a}}L \in \Tilde{\Lor}^{\uparrow}.
+\end{equation} 
+On a comme souhaité
+\begin{align}
+    \label{eq:bonne def de la repr induisante}
+    \tau[(a,L)(a',L')] & = \tau(a + \Lambda_L(a'), LL') = (e^{i\lra{q,a}}L)(e^{i\lra{q,\Lambda_L(a')}}L') = (e^{i\lra{q,a}}L)(e^{i\lra{\Lambda_{L}^{-1}(q),a'}}L')\notag\\
+    & = (e^{i\lra{q,a}}L)(e^{i\lra{q,a'}}L') = \tau(a,L)\tau(a',L')
+\end{align}
+grâce à l'invariance de la métrique de Minkowski par le groupe de Lorentz et à la définition de $\Tilde{\Poi}_q$. Vérifions que $\tau$ est unitaire. Le sous-groupe de $\Lor$ qui stabilise $q$ est engendré par le retournement de l'espace et les rotations. Celles-ci correspondent au sous-groupe $SU(2, \C)$ du revêtement universel de $\Poi_0$. Ainsi, $\Tilde{\Lor}_q$ est engendré par les matrices $L_P$ et $L_U$ avec $U \in SU(2, \C)$, qui sont bien dans $U(4, \C)$.
+
+\subsection{Représentation induite sous forme de Wigner}
+On considère donc légitimement la représentation induite par $\tau$ sur le groupe $\Tilde{\Poi}^{\uparrow}$ entier, que l'on note $(\rho, H)$. Comme on l'a déjà remarqué à la \autoref{sec:repr induite}, les éléments de $H$ sont entièrement déterminés par leur valeur sur un système de représentants des classes à gauche de $\Tilde{\Poi}_q$. On utilise la forme de Wigner (\autoref{sec: induite wigner}) pour plutôt considérer les fonctions $L^{2}$ sur un système de représentants. Il faut donc faire un choix qui nous demande d'étudier les classes à gauche $\Tilde{\Poi}^{\uparrow}/\Tilde{\Poi}_q$. Considérons comme en \autoref{se:orbites}
+\begin{equation}
+    \label{eq:orbite}
+    \mathcal{O}_q := \lrc{\Lambda_L(q) \mid (a, L) \in \Tilde{\Poi}^{\uparrow}}
+\end{equation}
+l'orbite de $q$ sous l'action de $\Tilde{\Poi}^{\uparrow}$. On voit que $\Lambda_L(q) = \Lambda_{L'}(q)$ si et seulement si $(0,L'^{-1}L) \in \Tilde{\Poi}_q$, ce qui revient à $(0, L) \in (0, L')\Tilde{\Poi}_q$. On en déduit une bijection
+\begin{equation}
+    \mathcal{O}_q \longrightarrow \Tilde{\Poi}^{\uparrow}/\Tilde{\Poi}_q \; ; \; p \longmapsto \lrc{(a, L) \in \Tilde{\Poi}^{\uparrow} \mid \Lambda_L(q) = p}.
+\end{equation}
+On peut donc identifier $\Tilde{\Poi}^{\uparrow}/\Tilde{\Poi}_q$ à $\mathcal{O}_q$. De plus, agir avec $\Tilde{\Poi}^{\uparrow}$ sur $\mathcal{O}_q$ puis passer dans l'ensemble quotient revient à d'abord passer dans l'ensemble quotient puis agir à gauche sur la les classes. Maintenant, 
+\begin{equation}
+    \mathcal{O}_q = \lrc{p \in \R^{4} \middle| \lra{p, p} = \mu^{2}, \mathrm{sgn}(p_0) = \mathrm{sgn}(\mu)}.
+\end{equation}
+L'inclusion $\subset$ est évidente vu la définition de $\Lor^{\uparrow}$. L'inclusion $\supset$ vient de l'existence  d'un $L_p \in \Tilde{\Lor}^{\uparrow}$ (voir \eqref{ExpressionLp}) issue d'un (unique) boost tel que $\Lambda_{L_p}(q) = p$
+
+Il ne reste qu'à définir une mesure sur $\mathcal{O}_q$. 
+\begin{prop}
+    Le mesure sur $\mathcal{O}_q$ donnée par
+    \begin{equation}
+    d\mu(p) = \frac{d^{3}p}{|p_0|}, \quad |p_0| := (\mu^{2} + \norm{p}^{2})^{1/2}
+    \end{equation}
+    est une mesure invariante par action à gauche de $\Lor^{\uparrow}$, donc de $\Tilde{\Poi}^{\uparrow}$.
+\end{prop}
+
+\begin{proof}
+On distingue trois cas : 
+\begin{itemize}
+    \item L'action de la symétrie de parité, conserve le volume infinitésimal $d^3p$ puisque dans un changement de variable c'est la valeur absolue du déterminant de la Jacobienne qui apparaît. La composante 0 du quadri-vecteur est clairement inchangée. Ainsi, la mesure $\frac{d^3p}{|p_0|}$ est invariante par l'action de la parité.
+
+    \item On considère désormais l'action d'une rotation $\Lambda_R = \left( \begin{array}{cc}
+        1 & 0 \\
+        0 & \mathbf{R}
+    \end{array} \right)$ où $\mathbf{R}\in SO(3)$. On note $p' = \Lambda_R p$ le quadri-vecteur dans le repère ayant subi la rotation $\mathbf{R}$.  Ainsi, puisque $\mathbf{R}$ conserve les produit scalaire on a $\|\Vec{p'}\| =\|\Vec{p}\| $. De ce fait, $|p_0' | = |p_0|$. Puis, $det\left(\mathbf{R}\right) = 0$. Donc, le volume infinitésimal $d^3p' = d^3p$. Finalement, on a que la mesure $\frac{d^3p}{|p_0|}$ est invariante par l'action des rotations.
+
+    \item On considère désormais l'action d'un boost $ \Lambda_B$. Quitte à faire agir des rotations, ce qui laisse la mesure inchangée, on peut supposer que le boost est dirigé selon $\Vec{e}_x =e_1$. On note $v = th(\omega)$ et $\gamma =\frac{1}{\sqrt{1-v^2}}$. Une fois de plus, on note $p' = \Lambda_B p$ le quadri-vecteur dans le référentiel en translation à la vitesse $v \Vec{e}_x$ par rapport au référentiel de référence. Lors d'un boost les composantes orthogonales à la vitesse sont inchangées. Ainsi, il nous reste à vérifier que $\frac{dp_x'}{|p_0'|} = \frac{dp_x}{|p_0|} $ . Pour ce faire on calcule :
+    $$ \frac{dp_x'}{p_0'} = \frac{d\lrp{\gamma \lrp{p_x -\beta p_0}}}{\gamma \lrp{p_0-\beta p_x}} =  \frac{dp_x}{p_0} \frac{1- \frac{dp_0}{dp_x}}{1 - \frac{p_0}{p_x}} $$
+    Or $p_0 = \sqrt{p_x^2 + p_y^2 + p_z^2 + m^2}$ donc $\frac{dp_0}{dp_x} = \frac{p_0}{p_x} $. D'où $\frac{dp_x'}{p_0'} = \frac{dp_x}{p_0}$. On peut donc conclure que la mesure $\frac{d^3p}{|p_0|}$ est invariante par l'action des boosts.
+\end{itemize}
+Enfin, à l'aide de la décomposition des éléments du groupe propre de Lorentz évoquée en \autoref{DécompositionElementGroupeLorentz}, 
+on peut conclure que la mesure $\frac{d^3p}{|p_0|}$ est invariante par l'action du groupe $\Lor^{\uparrow}$.
+\end{proof}
+
+On peut donc grâce à la \autoref{sec: induite wigner} considérer la représentation induite $\rho$ comme agissant les éléments $\phi$ de $L^{2}(\mathcal{O}_q, \mu; \C^{4})$. On applique \eqref{eq:action wigner} en utilisant les $L_p$. Il vient : 
+\begin{equation}
+    \label{eq:action induite sur les fonctions de l'orbite}
+    \forall (a,L) \in \Tilde{\Poi}^{\uparrow}, \forall p \in \mathcal{O}_q, \quad \rho(a, L)\cdot \phi(p) = e^{i\lra{p,a}}L_{p}^{-1}LL_{\Lambda_L^{-1}(p)}\cdot\phi(\Lambda_L^{-1}(p)).
+\end{equation}
+
+Maintenant que l'on a l'expression de $\rho$, on cherche à la décomposer en somme d'irréductibles. Pour cela, on commence par étudier $\tau$. Notons 
+\begin{equation}
+    \label{eq:Q et beta}
+    \beta = L_P = \begin{pmatrix}
+        0 & I_2\\
+        I_2 & 0\end{pmatrix}, 
+    \quad Q^{\pm} = 1/2(I_4 \pm \beta) .
+\end{equation}
+Comme $\beta^{2} = I_4$, elle est diagonalisable, de valeurs propres $\pm 1$. On voit que 
+\begin{equation}\label{eq diagonalisation beta noyaux Q}
+    \ker Q^{\pm} = \lrc{(x,y,\pm x, \pm y)^{\top} \; \middle|\; x, y \in \C} = Q^{\mp}\C^{4},
+\end{equation}
+\begin{equation}
+    \label{eq: Q projections}
+    Q^{+} + Q^{-} = I_4,
+\end{equation}
+ce qui nous dit en particulier que chaque espace propre de $\beta$ est de dimension $2$. Comme $\beta$ commute avec tous les éléments de $\Tilde{\Lor}_q$, celui-ci laisse stable les deux sous-espaces $Q^{\pm}\C^{4}$. Montrons qu'ils sont irréductibles. Soit $U \in SU(2)$, on sait que $L_U \in \Tilde{\Lor}_q$. Comme $U^{*} = U^{-1}$, voit que $L_U = \mathrm{Diag}(U,U)$, et si l'on fixe une droite de $\C^{2}$, on peut toujours choisir une matrice $U \in SU(2)$ qui ne la laisse pas stable. On va pouvoir passer à la représentation induite $\rho$ grâce au
+\begin{thm}
+    \label{thm:induction conserve irreductibilite}
+    Pour toute orbite $\mathcal{O}_q$ et toute représentation irréductible $\sigma : \Tilde{\Poi}_q \longrightarrow \Hi$, la représentation de $\Tilde{P}^{\uparrow}$ induite par $\sigma$ est irréductible. 
+\end{thm}
+\begin{proof}
+    \cite[Theorem~3.6]{thaller_dirac_1992}.
+\end{proof}
+
+Les représentations induites par les deux sous représentations de $\tau$ agissant sur $Q^{\pm}$ sont donc irréductibles. La décomposition
+\begin{equation}
+    H = Q^{+}H \oplus Q^{-}H, \quad Q^{\pm}H := \lrc{Q^{\pm} \circ f \;\middle|\; f \in H},
+\end{equation}
+qui vient de \eqref{eq diagonalisation beta noyaux Q} et \eqref{eq: Q projections}, correspond à ces deux sous-représentations induites, et nous donne donc une décomposition en somme d'irréductibles de $\rho$.
+
+\subsection{Représentation induite sous forme covariante}
+On passe maintenant à la représentation covariante. On a besoin pour cela que $\tau$ soit la restriction d'une représentation de $\Tilde{\Poi}^{\uparrow}$. On admet que l'application définie par la formule \eqref{eq:repr induisante} sur $\Tilde{\Poi}^{\uparrow}$ entier définit bien une représentation, que l'on note encore $\tau$. Il ne nous est pas paru évident d'étendre \eqref{eq:bonne def de la repr induisante} étant donné que l'on a utilisé l'invariance de $q$ par $\Lambda_L$ pour la montrer.
+
+D'après la \autoref{sec: induite covariante}, on a des états covariants $\psi : \mathcal{O}_q \longrightarrow \C^{4}$ (on réutilise l'identification entre le système de représentants et l'orbite), définis par
+\begin{equation}
+    \forall p \in \mathcal{O}_q, \quad \psi(p) = \tau(0,L_p)\cdot\phi(p) = L_p\phi(p),
+\end{equation}
+qui forment un espace de Hilbert $E$ pour le produit scalaire
+\begin{equation}
+    (\psi_1,\psi_2) = \int_{\mathcal{O}_q} \frac{d^{3}p}{|p_0|}(L_p^{-1}\psi_1(p),L_p^{-1}\psi_2(p))_{\C^{4}}.
+\end{equation}
+
+La représentation induite sous forme covariante est donnée par
+\begin{equation}
+    \forall (a,L) \in \Tilde{\Poi}^{\uparrow}, \forall \psi \in E, \forall p \in \mathcal{O}_q, \quad \rho^{c}(a,L)\psi(p) = e^{i \lra{p,a}}L\psi(\Lambda_L^{-1}(p)).
+\end{equation}
+On sait que les sous-espaces irréductibles pour la forme de Wigner de $\rho$ sont donnés par les projection $H \longrightarrow Q^{\pm}H$. Pour les états covariants, on écrit :
+\begin{equation*}
+\phi = Q^{\pm}\phi \iff \psi = L_p\phi = L_p Q^{\pm}\phi = L_p Q^{\pm}L_p^{-1}\psi.
+\end{equation*}
+Les projections correspondantes sont donc $L_p Q^{\pm}L_p^{-1}$ qui donnent les sous-espaces irréductibles $E^{\pm} := L_p Q^{\pm}L_p^{-1}E$.
+Comme on connait l'expression des $L_p$, on trouve
+\begin{equation}
+    L_p Q^{\pm}L_p^{-1} = \frac{1}{2q_0}(q_0 I_4 \pm \lra{\gamma, p}),
+\end{equation}
+d'où
+\begin{equation}
+    \label{eq: presque dirac}
+    \forall \psi \in E^{\pm}, \quad L_p Q^{\pm}L_p^{-1}\psi(p) = \psi(p) \iff  \lra{\gamma, p}\psi(p) \mp q_0\psi(p) = 0.
+\end{equation}
+On a l'équation de Dirac covariante au signe près. Avec encore un peu de travail (\cite{thaller_dirac_1992}), on peut renforcer cela et obtenir la vraie équation de Dirac.

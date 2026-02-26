@@ -1,0 +1,93 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[]{csquotes}
+\usepackage[margin=1in]{geometry}
+
+%\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+
+\usepackage{amsmath, amsfonts, mathtools, amsthm, amssymb, mathrsfs, thmtools}
+
+\usepackage{url}
+
+\usepackage[
+    backend=biber,
+    sorting=nyt,
+    style=alphabetic
+]{biblatex}
+\addbibresource{biblio.bib}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks,
+    linkcolor={black},
+    citecolor={black},
+    urlcolor={blue!80!black}
+}
+\usepackage[noabbrev]{cleveref}
+
+% Adds Bibliography, ... to Table of Contents
+\usepackage[nottoc]{tocbibind}
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[usenames,dvipsnames,svgnames]{xcolor}
+
+
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+\renewcommand\O{\ensuremath{\varnothing}}
+\newcommand\N{\ensuremath{\mathbb{N}}}
+\newcommand\Z{\ensuremath{\mathbb{Z}}}
+\newcommand\Q{\ensuremath{\mathbb{Q}}}
+\newcommand\R{\ensuremath{\mathbb{R}}}
+\newcommand\C{\ensuremath{\mathbb{C}}}
+
+\DeclareMathOperator{\GL}{GL}
+
+\newcommand{\lra}[1]{\left\langle #1 \right\rangle}
+\newcommand{\lrb}[1]{\left[ #1 \right]}
+\newcommand{\lrc}[1]{\left\{ #1 \right\}}
+\newcommand{\lrp}[1]{\left( #1 \right)}
+\newcommand{\abs}[1]{\left| #1 \right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+
+
+\declaretheorem[within=section, 
+    style=plain, 
+    name=Théorème,
+    refname={théorème,théorèmes},
+    Refname={Théorème,Théorèmes}]{thm}
+\declaretheorem[sibling=thm, 
+    style=plain,
+    name=Lemme,
+    refname={lemme,lemmes},
+    Refname={Lemme,Lemmes}]{lem}
+\declaretheorem[sibling=thm, 
+    style=plain,
+    name=Proposition,
+    refname={proposition,propositions},
+    Refname={Proposition,Propositions}]{prop}
+\declaretheorem[sibling=thm, 
+    style=plain,
+    name=Proposition,
+    refname={corollaire,corollaires},
+    Refname={Corollaire,Corollaires}]{cor}
+
+\declaretheorem[within=section, 
+    style=definition, 
+    name=Définition,
+    refname={définition,définitions},
+    Refname={Définition,Définitions}]{defn}
+\declaretheorem[within=section, 
+    style=definition, 
+    name=Exemple,
+    refname={exemple,exemples},
+    Refname={Exemple,Exemples}]{exmp}
+
+\declaretheorem[within=section,
+    style=remark,
+    name=Remarque,
+    refname={remarque,remarques},
+    Refname={Remarque,Remarques}]{rem}

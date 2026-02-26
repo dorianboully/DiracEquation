@@ -1,0 +1,82 @@
+\section{Représentations induites}\label{sec:repr induite}
+Comme on l'a vu, le groupe de Poincaré (propre) n'est pas compact, ce qui nous force à considérer des représentations de dimension infinie. On demande donc  qu'une représentation $(\pi,\Hi)$ soit à valeurs dans l'ensemble des opérateurs bornés.
+
+\subsection{Définition et construction}
+Ici, on considère un groupe de Lie séparable $G$ . On suppose qu'il existe un sous-groupe fermé $\K\subset \G$ disposant d'une représentation unitaire $\tau : \K\longrightarrow \U\left(\Hi\right)$ où $\Hi$ est un espace de Hilbert complexe. On suppose de surcroît que l'ensemble $\G / \K$ des classes à gauche de $\K$ (qui n'est pas forcément normal) est muni d'une mesure $\mu$ invariante pour l'action de $\G$ sur $\G/\K$ donnée par $g \cdot g'\K = gg'\K$.
+
+$\G$ agit par translation à gauche sur les fonctions $f : \G\longrightarrow\Hi$ de la manière suivante :
+\begin{equation}\label{eq:translation a gauche}
+    \forall g,h \in \G,\quad \pi(g)\cdot f(h) = f(g^{-1}h).
+\end{equation}
+Il s'agit d'une représentation linéaire du groupe $\G$. On va définir la représentation induite par $\tau$ comme la translation à gauche sur un sous-ensemble des fonctions de $\G$ dans $\Hi$ obtenu en ajoutant une condition dépendant de $\tau$.
+
+\begin{defn}    
+On définit $I\left(\Hi\right)$ comme l'ensemble des fonctions $f$ à valeurs dans $\Hi$ qui sont satisfont une relation de compatibilité avec $\tau$ au sens suivant : 
+\begin{equation}\label{eq:compatibilite tau}
+    \forall g\in\G, \forall k\in \K, f\left(  gk^{-1} \right) = \tau\left( k \right)\cdot f(g),
+\end{equation}
+ainsi que la condition d'intégrabilité
+\begin{equation}\label{eq:L2}
+    \int_{\G/\K}\norm{f(g)}_{\Hi}^{2}d\mu(g\K) < +\infty,
+\end{equation}
+quotienté par la relation d'égalité presque partout pour la mesure $\mu$ des applications $\norm{f}_{\Hi}$ (qui passent au quotient par $\K$).
+La représentation induite par $\tau$, notée $I(\tau)$ est l'action par translation à gauche sur $I(\Hi)$.
+\end{defn}
+
+Cette définition a bien un sens. Premièrement, si $g \in \G$ et $f \in I(\Hi)$, alors
+\[
+    \forall h \in \G, \forall k \in \K, \quad I(\tau)(g) \cdot f(hk^{-1}) = f(g^{-1}hk^{-1}) = \tau(k)\cdot f(g^{-1}h) = \tau(k)\cdot[I(\tau)(g)\cdot f(h)],
+\]
+ce qui montre que $I(\tau)(g)\cdot f$ vérifie encore \eqref{eq:compatibilite tau}. Deuxièmement, si $g_1 = g_1'k_1$ et $g_2 = g_2'k_2$ avec $g_1, g_1',g_2,g_2' \in \G$ et $k_1,k_2 \in \K$, alors
+\begin{equation}
+    (f(g_1),f(g_2))_{\Hi} = (f(g_1'k_1),f(g_2'k_2))_{\Hi} = (\tau(k_1^{-1})\cdot f(g_1'),\tau(k_2^{-1})\cdot f(g_2))_{\Hi} = (f(g_1'),f(g_2'))_{\Hi}
+\end{equation}
+d'après \eqref{eq:compatibilite tau} et le caractère unitaire de $\tau$, de sorte que $\norm{f(g)}_{\Hi}$ ne dépend que de la classe $g\K$ et passe donc au quotient. Enfin, par invariance de $\mu$ à gauche, le membre de gauche de \eqref{eq:L2} reste inchangé par translation à gauche sur $f$. $(I(\tau),I(\Hi))$ définit donc bien une représentation de $G$. On a de plus la
+\begin{prop}\label{prop:induit hilbert}
+    L'équation \eqref{eq:L2} définit une norme sur $I(\Hi)$ issue du produit hermitien
+    \begin{equation}
+        (f_1,f_2) := \int_{\G/\K}(f_1(g),f_2(g))_{\Hi}~d\mu(g\K),
+    \end{equation}
+    et qui en fait un espace de Hilbert.
+\end{prop}
+\begin{proof}
+    La bonne définition de la norme ainsi que la propriété de séparation viennent du fait que les $\norm{f}_{\Hi}$ pour $f \in I(\Hi)$ sont constantes sur les classes à gauches. $L^{2}(\G/\K)$ est complet et isométrique de manière bijective à $I(\Hi)$ (dont les éléments sont entièrement déterminés par leurs valeurs sur un système de représentants), donc ce dernier est aussi complet.
+\end{proof}
+
+\subsection{Forme de Wigner}\label{sec: induite wigner}
+On peut dans ce qui précède remplacer $\G/\K$ par un système de représentants, c'est à dire un inverse à droite $s$ de la projection $\G \xrightarrow[]{\pi} \G/\K$. On demande dans ce cas une mesure $\mu$ sur $S := s(\G/\K)$ invariante pour l'action $g \cdot s(g'\K) = s(gg'\K)$. On voit alors $I(\tau)$ comme agissant sur l'ensemble $L^{2}(S,\mu;\Hi)$, et on note $I(\tau)^{w}$ cette représentation. Soit $\phi\in L^{2}(S)$, que l'on étend (de manière unique) à $\G$ en $\Bar{\phi}$ vérifiant \eqref{eq:compatibilite tau}. On a alors, pour $g \in \G$ et $x \in S$ :
+\begin{align}\label{eq:action wigner}
+    I(\tau)^{w}(g)\cdot\phi(x) & := I(\tau)(g)\cdot\bar{\phi}(x) = \bar{\phi}(g^{-1}x) = \bar{\phi}(s\circ\pi(g^{-1}x)\underbrace{s\circ\pi(g^{-1}x)^{-1}g^{-1}x}_{\in \K})\notag\\
+    & = \tau((s\circ\pi(g^{-1}x)^{-1}g^{-1}x)^{-1})\cdot\phi(s\circ\pi(g^{-1}x))\notag\\
+    & = \tau(x^{-1}g\;s\circ\pi(g^{-1}x))\cdot\phi(s\circ\pi(g^{-1}x))
+\end{align}
+\begin{rem}
+    On a ainsi pris en compte la condition \eqref{eq:compatibilite tau} par une expression plus restrictive de la représentation induite qui agit maintenant sur des fonctions définies seulement sur un système de représentants. 
+\end{rem}
+Le produit hermitien classique de deux fonctions $\phi_1, \phi_2 \in L^{2}(S)$ :
+\begin{equation}
+    \label{eq:produit hermitien wigner}
+    (f_1,f_2) := \int_{S}(f_1(x),f_2(x))_{\Hi}~d\mu(x)
+\end{equation}
+rend $I(\tau)^{w}$ unitaire grâce au caractère unitaire de $\tau$ et à l'invariance de $\mu$.
+
+\subsection{Forme covariante}\label{sec: induite covariante}
+On garde les hypothèses de la \autoref{sec: induite wigner}, et on suppose en plus que $\tau$ est la restriction d'une représentation $\bar{\tau}$ (non nécessairement unitaire) de $\G$. On remarque que pour $\phi : \G \longrightarrow \Hi$ vérifiant \eqref{eq:compatibilite tau}, la fonction $\psi : \G \longrightarrow \Hi \;;\; g \longmapsto \bar{\tau}(g)\cdot\phi(g)$ est constante sur les classes :
+\begin{equation}
+    \forall g \in \G, \forall k \in \K, \quad \psi(gk) = \bar{\tau}(gk)\cdot\phi(gk) = \bar{\tau}(g)\cdot\bar{\tau}(k)\cdot\phi(gk) = \bar{\tau}(g)\cdot\phi(g) = \psi(g).
+\end{equation}
+On peut donc restreindre $\psi$ à $S$ sans perte d'information, et faire agir comme précédemment $\G$ sur l'ensemble $L^{2}(S,\mu;\Hi)$, cette via une nouvelle forme de représentation induite, dite contravariante, notée $I(\tau)^{c}$, et qui vérifie :
+\begin{align}
+    I(\tau)^{c}(g)\cdot\psi(x) & := \bar{\tau}(x) \cdot I(\tau)(g)\cdot \underbrace{\lrb{\phi : x \mapsto \bar{\tau}(x^{-1})\psi(x)}}_{\text{vérifie \eqref{eq:compatibilite tau}}} \notag\\
+    & = \bar{\tau}(x) \bar{\tau}(x^{-1}g)\psi(s\circ\pi(g^{-1}x)) \notag\\
+    & = \bar{\tau}(g)\psi(s\circ\pi(g^{-1}x)).
+\end{align}
+Pour obtenir quelque chose d'unitaire, on a besoin de modifier le produit hermitien sur $L^{2}$. On prend :
+\begin{equation}
+    \label{eq:produit hermitien covariante}
+    (\psi_1,\psi_2) = \int_{S}\lrp{\bar{\tau}(x)^{-1}\psi_1(x),\bar{\tau}(x)^{-1}\psi_2(x)}_{\Hi}~d\mu(x)
+\end{equation}
+
+\begin{rem}
+    On a fait en sorte que ces trois de formes de représentations induites soient équivalentes. 
+\end{rem}
